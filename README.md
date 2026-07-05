@@ -125,18 +125,36 @@ php artisan key:generate
 # 4. Run migrations
 php artisan migrate
 
-# 5. Create an admin user
-php artisan tinker --execute="\App\Models\User::create([
-    'name' => 'Admin',
-    'email' => 'admin@campus.edu',
-    'password' => bcrypt('admin123'),
-    'role' => 'super_admin',
-    'is_active' => true
-]);"
+# 5. Seed sample data (admin user + sample portal accounts + plans + departments)
+php artisan db:seed
 
 # 6. Start development server
 php artisan serve --host=0.0.0.0 --port=8000
 ```
+
+---
+
+## Sample Login Credentials
+
+After running `php artisan db:seed`, the following accounts are created for testing:
+
+### Admin (Filament Dashboard)
+| Email | Password | Role |
+|-------|----------|------|
+| `admin@campus.edu` | `admin123` | super_admin |
+
+### Portal (Student / Staff Self-Service)
+| Username | Password | Type | Name | Plan |
+|----------|----------|------|------|------|
+| `2024001` | `pass123` | Student | John Doe | Student Monthly (5Mbps, 50GB) |
+| `2024002` | `pass123` | Student | Jane Smith | Student Monthly (5Mbps, 50GB) |
+| `STF001` | `staff123` | Staff | Robert Johnson | Staff Monthly (20Mbps, 200GB) |
+| `LEC001` | `lecturer123` | Lecturer | Sarah Williams | Staff Monthly (20Mbps, 200GB) |
+| `MGT001` | `mgmt123` | Management | Michael Brown | Staff Monthly (20Mbps, 200GB) |
+
+Portal login accepts **username**, **student ID**, or **staff ID** interchangeably.
+
+---
 
 ### FreeRADIUS Integration
 
